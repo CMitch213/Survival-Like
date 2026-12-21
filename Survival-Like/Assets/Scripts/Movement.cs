@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
 
 [RequireComponent(typeof(Rigidbody))]
 public class Movement : MonoBehaviour
@@ -18,6 +20,14 @@ public class Movement : MonoBehaviour
     public bool isCrouched = false;
     public PhysicMaterial playerMat;
     public float friction = 0.6f;
+
+    [Header("Sprint")]
+    public float sprintDuration;
+    public float stamina;
+    public int speedMult;
+    public int sprintSpeed;
+    public bool isSprinting;
+    public Slider sprintUI;
 
     [Header("Camera")]
     public Transform cameraTransform;
@@ -40,6 +50,11 @@ public class Movement : MonoBehaviour
         friction = 0.6f;
         playerMat.dynamicFriction = friction;
         playerMat.staticFriction = friction;
+
+        //Reset speed
+        speedMult = 1;
+        //Sprint UI set max
+        sprintUI.maxValue = stamina;
     }
 
     private void Update()
@@ -53,9 +68,11 @@ public class Movement : MonoBehaviour
         {
             jumpPressed = true;
         }
+        
 
         //Call here if checking for input in the method (learnt after so long ): )
         Crouch();
+        Sprint();
     }
 
     private void FixedUpdate()
@@ -65,7 +82,6 @@ public class Movement : MonoBehaviour
         MovePlayer();
         RotatePlayer();
         Jump();
-        
     }
 
     private void CheckGround()
@@ -100,8 +116,8 @@ public class Movement : MonoBehaviour
         // Preserve vertical velocity
         Vector3 velocity = rb.velocity;
 
-        velocity.x = moveDirection.x * moveSpeed;
-        velocity.z = moveDirection.z * moveSpeed;
+        velocity.x = moveDirection.x * moveSpeed * speedMult;
+        velocity.z = moveDirection.z * moveSpeed * speedMult;
 
         rb.velocity = velocity;
     }
@@ -179,5 +195,50 @@ public class Movement : MonoBehaviour
             playerMat.dynamicFriction = friction;
             playerMat.staticFriction = friction;
         }
+    }
+
+    void Sprint()
+    {
+        //Sprint Imput  Can not sprint if youre crouched
+        if (Input.GetKey(KeyCode.LeftShift) && !isCrouched)
+        {
+            isSprinting = true;
+        }
+        //Cancel sprint if you start crouch
+        else if (isCrouched)
+        {
+            isSprinting = false;
+        }
+        else
+        {
+            isSprinting = false;
+        }
+
+        //Sprint if you can sprint
+        if (isSprinting && sprintDuration > 0f)
+        {
+            //Subtract from cooldown
+            sprintDuration -= Time.deltaTime;
+
+            //Affect speed
+            speedMult = sprintSpeed;
+        }
+        //If you're not sprinting
+        else
+        {
+            //Add to cooldown
+            sprintDuration += Time.deltaTime;
+
+            //Reset speed
+            speedMult = 1;
+        }
+
+        //Set cap
+        if(sprintDuration >= stamina)
+        {
+            sprintDuration = stamina;
+        }
+        //Update UI
+        sprintUI.value = sprintDuration;
     }
 }

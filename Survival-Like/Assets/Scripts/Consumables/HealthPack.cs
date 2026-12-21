@@ -24,8 +24,15 @@ public class HealthPack : MonoBehaviour
             {
                 hp.health += healAmt;
             }
+            if(hp.health >= hp.maxHealth)
+            {
+                //Cap it after it healed you
+                hp.health = hp.maxHealth;
+            }
             //Consume
             Destroy(thisItem);
         }
     }
+
+
 }

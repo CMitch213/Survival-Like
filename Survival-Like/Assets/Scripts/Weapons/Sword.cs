@@ -24,33 +24,51 @@ public class Sword : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        RaycastHit hit;
-
-        // Check for a enemy in front
-        bool enemyAhead = Physics.Raycast(
-            transform.position + Vector3.up * 0.5f,
-            transform.forward,
-            out hit,
-            reach,
-            enemyLayer
-        );
-        //If you meet requirements to attack;
-        if (enemyAhead && cooldownTime <= Time.time)
+        // Check if cooldown has finished
+        if (cooldownTime <= Time.time)
         {
-            enemy = hit.collider.GetComponent<EnemyHP>();
-            //If you actually hit an enemy
-            if(enemy != null)
+            // Detect all enemies within reach
+            Collider[] enemies = Physics.OverlapSphere(
+                transform.position + transform.forward * reach * 0.5f,
+                reach,
+                enemyLayer
+            );
+
+            // If enemies are detected
+            if (enemies.Length > 0)
             {
-                Attack();
-                //Reset Cooldown
+                Attack(enemies);
+
+                // Reset cooldown
                 cooldownTime = Time.time + attackCooldown;
             }
         }
     }
 
-    void Attack()
+    void Attack(Collider[] enemies)
     {
-        enemy.health -= strength;
-        Debug.Log("Hit Enemy");
+        foreach (Collider enemyCollider in enemies)
+        {
+            EnemyHP enemy = enemyCollider.GetComponent<EnemyHP>();
+
+            // Check if enemy has EnemyHP component
+            if (enemy != null)
+            {
+                enemy.health -= strength;
+                Debug.Log("Hit Enemy");
+            }
+        }
     }
+    //Debug Tool
+    /*
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.red;
+
+        Gizmos.DrawWireSphere(
+            transform.position + transform.forward * reach * 0.5f,
+            reach
+        );
+    }
+    */
 }
