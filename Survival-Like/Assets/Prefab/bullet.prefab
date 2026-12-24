@@ -130,3 +130,4 @@ MonoBehaviour:
   terrainLayer:
     serializedVersion: 2
     m_Bits: 256
+  stats: {fileID: 11400000, guid: 1f2c49bcb2893f447b8f9b60773727b6, type: 2}

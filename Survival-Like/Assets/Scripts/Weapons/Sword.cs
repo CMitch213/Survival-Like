@@ -14,6 +14,9 @@ public class Sword : MonoBehaviour
     [Header("Enemy")]
     public EnemyHP enemy;
 
+    [Header("Player")]
+    public PlayerStats stats;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -40,7 +43,7 @@ public class Sword : MonoBehaviour
                 Attack(enemies);
 
                 // Reset cooldown
-                cooldownTime = Time.time + attackCooldown;
+                cooldownTime = Time.time + (attackCooldown / stats.attackSpeedDiv);
             }
         }
     }
@@ -54,7 +57,7 @@ public class Sword : MonoBehaviour
             // Check if enemy has EnemyHP component
             if (enemy != null)
             {
-                enemy.health -= strength;
+                enemy.health -= (int)(strength * stats.strengthMult);
                 Debug.Log("Hit Enemy");
             }
         }

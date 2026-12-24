@@ -12,6 +12,9 @@ public class Staff : MonoBehaviour
     public GameObject projectilePrefab;
     public Transform firePoint;
 
+    [Header("Player")]
+    public PlayerStats stats;
+
     void Start()
     {
         cooldownTime = 0f;
@@ -23,7 +26,7 @@ public class Staff : MonoBehaviour
         {
             Shoot();
 
-            cooldownTime = Time.time + attackCooldown;
+            cooldownTime = Time.time + (attackCooldown / stats.attackSpeedDiv);
         }
     }
 

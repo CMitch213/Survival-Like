@@ -32,6 +32,9 @@ public class Movement : MonoBehaviour
     [Header("Camera")]
     public Transform cameraTransform;
 
+    [Header("Player")]
+    public PlayerStats stats;
+
     private Rigidbody rb;
 
     private float horizontal;
@@ -116,8 +119,8 @@ public class Movement : MonoBehaviour
         // Preserve vertical velocity
         Vector3 velocity = rb.velocity;
 
-        velocity.x = moveDirection.x * moveSpeed * speedMult;
-        velocity.z = moveDirection.z * moveSpeed * speedMult;
+        velocity.x = moveDirection.x * moveSpeed * speedMult * stats.speedMult;
+        velocity.z = moveDirection.z * moveSpeed * speedMult * stats.speedMult;
 
         rb.velocity = velocity;
     }

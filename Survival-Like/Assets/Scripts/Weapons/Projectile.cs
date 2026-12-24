@@ -18,6 +18,9 @@ public class Projectile : MonoBehaviour
     public LayerMask enemyLayer;
     public LayerMask terrainLayer;
 
+    [Header("Player")]
+    public PlayerStats stats;
+
     void Start()
     {
         Destroy(gameObject, lifetime);
@@ -61,7 +64,7 @@ public class Projectile : MonoBehaviour
             //If what you hit is an enemy
             if (enemy != null)
             {
-                enemy.health -= strength;
+                enemy.health -= (int)(strength * stats.strengthMult);
                 Debug.Log("Projectile hit enemy");
 
                 // Destroy projectile after hitting

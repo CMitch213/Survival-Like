@@ -26,6 +26,7 @@ public class BasicFollow : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        player = GameObject.Find("Player").transform;
     }
 
     void FixedUpdate()

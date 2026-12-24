@@ -19,6 +19,8 @@ public class BasicAttack : MonoBehaviour
     {
         //Reset Cooldown
         cooldownTime = 0f;
+        playerHP = GameObject.Find("Player").GetComponent<Health>();
+        
     }
 
     void FixedUpdate()
