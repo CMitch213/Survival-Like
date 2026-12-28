@@ -34,6 +34,7 @@ public class Movement : MonoBehaviour
 
     [Header("Player")]
     public PlayerStats stats;
+    public bool cursorLocked = false;
 
     private Rigidbody rb;
 
@@ -76,6 +77,7 @@ public class Movement : MonoBehaviour
         //Call here if checking for input in the method (learnt after so long ): )
         Crouch();
         Sprint();
+        MouseLock();
     }
 
     private void FixedUpdate()
@@ -243,5 +245,23 @@ public class Movement : MonoBehaviour
         }
         //Update UI
         sprintUI.value = sprintDuration;
+    }
+
+    void MouseLock()
+    {
+        if (Input.GetKeyDown(KeyCode.C) && cursorLocked == false)
+        {
+            //Lock cursor
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+            cursorLocked = true;
+        }
+        else if(Input.GetKeyDown(KeyCode.C) && cursorLocked == true)
+        {
+            //Unlock Cursor
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+            cursorLocked = false;
+        }
     }
 }

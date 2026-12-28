@@ -16,5 +16,6 @@ MonoBehaviour:
   strengthMult: 1
   attackSpeedDiv: 1
   speedMult: 1
+  hpRegen: 1
   hasSword: 1
   hasStaff: 0
