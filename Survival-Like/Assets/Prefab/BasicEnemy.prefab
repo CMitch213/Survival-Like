@@ -280,6 +280,7 @@ MonoBehaviour:
   enemy: {fileID: 3554599149486031331}
   health: 20
   maxHP: 20
+  coin: {fileID: 1935577205741044071, guid: c69e4bf7902969a4885d300db93c983b, type: 3}
 --- !u!1 &8955942672477711835
 GameObject:
   m_ObjectHideFlags: 0

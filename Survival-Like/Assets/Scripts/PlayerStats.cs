@@ -17,15 +17,23 @@ public class PlayerStats : ScriptableObject
     public bool hasSword;
     public bool hasStaff;
 
+    [Header("Shop")]
+    public int money;
+
     void ResetStats()
     {
+        //P stats
         hp = 100;
         strengthMult = 1.00f;
         attackSpeedDiv = 1.00f;
         speedMult = 1.00f;
         hpRegen = 1;
 
+        //Weapons
         hasStaff = false;
         hasSword = true;
+
+        //Shop
+        money = 0;
     }
 }

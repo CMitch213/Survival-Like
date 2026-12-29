@@ -8,6 +8,9 @@ public class EnemyHP : MonoBehaviour
     public int health;
     public int maxHP;
 
+    [Header("Coin Spawn")]
+    public GameObject coin;
+
     private void Start()
     {
         health = maxHP;
@@ -18,6 +21,9 @@ public class EnemyHP : MonoBehaviour
         //If dead disappear
         if (health <= 0)
         {
+            //Spawn coin at enemy death
+            Instantiate(coin, transform.position, Quaternion.identity);
+
             Destroy(enemy);
         }
     }
